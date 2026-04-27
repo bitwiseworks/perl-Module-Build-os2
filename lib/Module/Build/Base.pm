@@ -3094,7 +3094,7 @@ sub fix_shebang_line { # Adapted from fixin() in ExtUtils::MM_Unix 1.35
     my ($cmd, $arg) = (split(' ', $line, 2), '');
     next unless $cmd =~ /perl/i;
     my $interpreter = $self->{properties}{perl};
-    if ($^O == 'os2') {
+    if ($^O eq 'os2') {
       my $unixroot = lc($ENV{UNIXROOT});
       if (substr(lc($interpreter), 0, length($unixroot)) eq $unixroot) {
         my $repl_string = substr($interpreter, 0, length($unixroot), '/@unixroot');
